@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>달빛 편의점 · 한밤중 물건 찾기</title>
+<title>한밤중 편의점</title>
 <meta name="description" content="한밤중 달빛 아래 동화 속 편의점에서 두 팀이 먼저 주문서를 다 담아 돈을 버는 교실 대결 게임">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='22' fill='%23172344'/%3E%3Cpath d='M30 10a15 15 0 1 0 8 27 12 12 0 0 1-8-27Z' fill='%23ffd766' stroke='%23c98a22' stroke-width='2'/%3E%3C/svg%3E">
 <style>
@@ -112,13 +112,14 @@ button:focus-visible, input:focus-visible{outline:3px solid #ffe08a; outline-off
 .hero h1 .t-rose{color:#cf5f7a;}
 .hero-sub{
   margin: 2px 0 0; font-family:var(--jua); font-weight:400;
-  font-size: clamp(12px,1.95vh,19px); color:#7a5230; letter-spacing:-.2px;
+  font-size: clamp(12px,1.95vh,19px); color:#7a5230; letter-spacing:-.2px; word-break:keep-all;
   position:relative; z-index:1;
 }
 
 .team-setup{
   display:flex; align-items:center; justify-content:center;
   gap: clamp(16px,3.2vw,42px); position:relative; width:100%;
+  margin-top: clamp(10px,1.6vh,16px); /* 제목 카드와 팀 카드 사이 넉넉히 — 1+1 행사·카드할인 배지가 가려지지 않게 */
 }
 .team-card{
   width: clamp(215px, 29vw, 320px);
@@ -726,7 +727,7 @@ button:focus-visible, input:focus-visible{outline:3px solid #ffe08a; outline-off
   .hero{padding: 12px 16px 8px; border-radius:22px;}
   .hero h1{font-size: clamp(34px,10vw,42px); -webkit-text-stroke:3.5px #fff9e8;}
   .hero-sub{font-size:12px;}
-  .team-setup{gap:8px;}
+  .team-setup{gap:8px; margin-top:20px;}
   .team-card{width: calc(50% - 8px); padding:8px 4px; border-radius:18px;}
   .team-card input{font-size:18px;}
   .team-sub{font-size:10px;}
@@ -751,6 +752,7 @@ button:focus-visible, input:focus-visible{outline:3px solid #ffe08a; outline-off
   .top-actions{grid-area:actions; flex-wrap:nowrap;}
   .top-btn{font-size:11px; padding:4px 8px;}
   .top-btn.close{width:30px; height:30px;}
+  .top-logo{font-size:13px; padding:3px 10px;}
   .timer-wrap{grid-area:timer; justify-self:center;}
   .timer-pill{font-size:22px; min-width:96px;}
   .score-hud{padding:2px 8px; gap:5px;}
@@ -809,8 +811,8 @@ button:focus-visible, input:focus-visible{outline:3px solid #ffe08a; outline-off
     <div class="start-inner">
       <header class="hero">
         <span class="open-tag">🌙 24시간</span>
-        <h1><span class="t-gold">달빛</span><span class="t-rose">편의점</span></h1>
-        <p class="hero-sub">한밤중, 먼저 다 담는 팀만 돈을 벌어요!</p>
+        <h1><span class="t-gold">한밤중</span><span class="t-rose">편의점</span></h1>
+        <p class="hero-sub">주문서를 보고 바구니에 먼저 넣으면 이겨요!</p>
       </header>
 
       <div class="team-setup">
@@ -868,7 +870,7 @@ button:focus-visible, input:focus-visible{outline:3px solid #ffe08a; outline-off
   <!-- ================= GAME ================= -->
   <section id="gameScreen" class="screen game-screen" hidden>
     <div class="game-top">
-      <div class="top-left"><span class="top-logo">🌙 달빛 편의점</span></div>
+      <div class="top-left"><span class="top-logo">🌙 한밤중 편의점</span></div>
       <div class="timer-wrap">
         <div id="timerPill" class="timer-pill"><span class="timer-ico">⏰</span><span id="timerNum">60</span></div>
       </div>
