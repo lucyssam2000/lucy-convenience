@@ -123,26 +123,24 @@ button:focus-visible, input:focus-visible{outline:3px solid #ffe08a; outline-off
 }
 .team-card{
   width: clamp(215px, 29vw, 320px);
-  padding: clamp(7px,1.3vh,14px) 14px clamp(7px,1.1vh,12px);
+  padding: clamp(8px,1.45vh,14px) 14px;
   border-radius: 24px;
   background: linear-gradient(180deg, #fffaf0 0%, #ffeecf 100%);
   border: 3px solid var(--c);
   box-shadow: 0 8px 22px rgba(0,0,0,.32), 0 0 28px var(--glow), inset 0 2px 0 #fff;
-  display:flex; flex-direction:column; align-items:center; gap:0;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0;
   position:relative;
 }
 .team-card.moon{--c:#f0a6ba; --accent:#c9526e; --glow:rgba(244,168,193,.34);}
 .team-card.star{--c:#8ec2ee; --accent:#3b7cb8; --glow:rgba(126,178,235,.34);}
-.team-card .emblem svg{width: clamp(28px,4.2vh,44px); height:auto; display:block; filter:drop-shadow(0 2px 3px rgba(80,50,10,.2));}
 .team-card input{
-  width:100%; text-align:center; background:transparent;
+  display:block; width:100%; text-align:center; background:transparent;
   border:0; border-bottom:2px dashed transparent; border-radius:8px;
   font-family:var(--jua); font-size: clamp(21px,3.2vh,33px);
-  color:var(--accent); padding: 0 4px; line-height:1.2; outline:none;
+  color:var(--accent); padding: 0 4px; line-height:1.25; outline:none;
   transition:background .15s, border-color .15s;
 }
 .team-card input:hover, .team-card input:focus{background:rgba(255,255,255,.6); border-bottom-color:var(--c);}
-.team-sub{font-family:var(--jua); font-size: clamp(11px,1.65vh,15px); color:#96724e; margin-top:-1px;}
 .mini-badge{
   position:absolute; top:-11px; right:-10px; z-index:2;
   font-family:var(--jua); font-size: clamp(10px,1.45vh,13px);
@@ -171,14 +169,15 @@ button:focus-visible, input:focus-visible{outline:3px solid #ffe08a; outline-off
 
 .item-parade{display:flex; gap: clamp(4px,.62vw,9px); justify-content:center; align-items:center;}
 .parade-item{
-  width: clamp(40px,5.7vh,60px); aspect-ratio:1; border-radius:50%;
+  width: clamp(40px,5.7vh,60px); aspect-ratio:1 / 1; height:auto; flex:0 0 auto;
+  min-width:0; min-height:0; overflow:hidden; position:relative; border-radius:50%;
   background: radial-gradient(circle at 35% 28%, #fffdf6, #ffe8bc 75%);
   border: 2.5px solid #ecc98d;
   box-shadow: 0 4px 10px rgba(0,0,0,.28), inset 0 2px 4px #fff;
-  display:grid; place-items:center;
+  display:block;
   animation: bob 3.2s ease-in-out infinite; animation-delay: calc(var(--i) * -0.37s);
 }
-.parade-item img{width:84%; height:84%; object-fit:contain; pointer-events:none; filter:drop-shadow(0 1px 1px rgba(90,60,20,.2));}
+.parade-item img{position:absolute; inset:0; margin:auto; width:84%; height:84%; object-fit:contain; pointer-events:none; filter:drop-shadow(0 1px 1px rgba(90,60,20,.2));}
 @keyframes bob{0%,100%{transform:translateY(0) rotate(-1deg);}50%{transform:translateY(-5px) rotate(1.5deg);}}
 
 .steps{display:flex; gap: clamp(6px,1vw,12px); padding:0; margin:0; list-style:none; flex-wrap:wrap; justify-content:center;}
@@ -728,14 +727,13 @@ button:focus-visible, input:focus-visible{outline:3px solid #ffe08a; outline-off
   .hero h1{font-size: clamp(34px,10vw,42px); -webkit-text-stroke:3.5px #fff9e8;}
   .hero-sub{font-size:12px;}
   .team-setup{gap:8px; margin-top:20px;}
-  .team-card{width: calc(50% - 8px); padding:8px 4px; border-radius:18px;}
+  .team-card{width: calc(50% - 8px); padding:10px 6px; border-radius:18px;}
   .team-card input{font-size:18px;}
-  .team-sub{font-size:10px;}
   .mini-badge{font-size:9px; padding:1px 6px; top:-8px; right:-4px;}
   .vs-badge{width:32px; font-size:13px;}
   .tip-banner{font-size:11.5px; padding:3px 10px;}
   .item-parade{flex-wrap:wrap; max-width:340px; gap:5px;}
-  .parade-item{width:42px;}
+  .parade-item{width:42px; height:42px; flex:0 0 42px;}
   .steps{gap:5px;}
   .steps li{font-size:11px; padding-right:10px;}
   .options-row{gap:10px;}
@@ -818,20 +816,12 @@ button:focus-visible, input:focus-visible{outline:3px solid #ffe08a; outline-off
       <div class="team-setup">
         <div class="team-card moon">
           <span class="mini-badge pink">1+1 행사</span>
-          <div class="emblem" aria-hidden="true">
-            <svg viewBox="0 0 48 48"><path d="M31 6a18 18 0 1 0 11 32.5A15 15 0 0 1 31 6Z" fill="#ffd766" stroke="#c98a22" stroke-width="2.4" stroke-linejoin="round"/><circle cx="18.5" cy="22.5" r="1.9" fill="#8a5a1a"/><path d="M15 28.5q2.6 2.4 5.4 0" stroke="#8a5a1a" stroke-width="1.9" fill="none" stroke-linecap="round"/><path d="M39 10l1.5 3.2 3.2 1.5-3.2 1.5-1.5 3.2-1.5-3.2-3.2-1.5 3.2-1.5z" fill="#ffe58a"/></svg>
-          </div>
           <input id="teamName0" value="달빛편의점" maxlength="12" autocomplete="off" spellcheck="false" aria-label="달님 팀 이름">
-          <div class="team-sub">달님 가게</div>
         </div>
         <div class="vs-badge" aria-hidden="true">VS</div>
         <div class="team-card star">
           <span class="mini-badge blue">카드할인</span>
-          <div class="emblem" aria-hidden="true">
-            <svg viewBox="0 0 48 48"><path d="M24 4l6.2 12.8 14 1.9-10.2 9.8 2.5 14-12.5-6.7L11.5 42.5l2.5-14L3.8 18.7l14-1.9z" fill="#ffd45e" stroke="#d99a25" stroke-width="2.4" stroke-linejoin="round"/><circle cx="19.5" cy="23.5" r="1.9" fill="#8a5a1a"/><circle cx="28.5" cy="23.5" r="1.9" fill="#8a5a1a"/><path d="M20 28.8q4 3.2 8 0" stroke="#8a5a1a" stroke-width="1.9" fill="none" stroke-linecap="round"/></svg>
-          </div>
           <input id="teamName1" value="별빛편의점" maxlength="12" autocomplete="off" spellcheck="false" aria-label="별님 팀 이름">
-          <div class="team-sub">별님 가게</div>
         </div>
       </div>
 
