@@ -1124,9 +1124,9 @@ button:focus-visible, input:focus-visible{outline:3px solid #ffe08a; outline-off
     state.soundOn = !!on;
     updateSoundUI(); savePrefs();
     if (!state.soundOn) {
-      bgm.pause();
+      stopBgm(false);
     } else if (state.running && !state.paused) {
-      bgm.play().catch(() => {});
+      playBgm();
     }
   }
   function playBgm() {
@@ -1135,6 +1135,13 @@ button:focus-visible, input:focus-visible{outline:3px solid #ffe08a; outline-off
       bgm.volume = 0.5;
       const p = bgm.play();
       if (p && p.catch) p.catch(() => {});
+    } catch (e) {}
+  }
+  // BGM을 즉시 멈추고, reset이면 재생 위치도 처음으로 되돌린다.
+  function stopBgm(reset = true) {
+    try {
+      bgm.pause();
+      if (reset) bgm.currentTime = 0;
     } catch (e) {}
   }
 
@@ -1562,6 +1569,7 @@ button:focus-visible, input:focus-visible{outline:3px solid #ffe08a; outline-off
     state.timerId = setInterval(tickTimer, 80);
     updateTimerUI();
     pauseBtn.textContent = '❚❚ 일시정지';
+    try { bgm.currentTime = 0; } catch (e) {}
     playBgm();
     sfx.click();
     savePrefs();
@@ -1581,7 +1589,7 @@ button:focus-visible, input:focus-visible{outline:3px solid #ffe08a; outline-off
     progressFill.classList.remove('urgent');
     state.timeLeftMs = 0;
     updateTimerUI();
-    try { bgm.volume = 0.32; } catch (e) {}
+    stopBgm(); // 한 판이 끝나면 BGM을 즉시 끊고 처음으로 되돌린다(종료 팡파르만 재생).
     settleRound();
     updateWinsUI(state.roundWinner);
     sfx.fanfare();
@@ -1673,7 +1681,7 @@ button:focus-visible, input:focus-visible{outline:3px solid #ffe08a; outline-off
     clearInterval(state.timerId);
     state.timerId = setInterval(tickTimer, 80);
     updateTimerUI();
-    try { bgm.volume = 0.5; } catch (e) {}
+    try { bgm.volume = 0.5; bgm.currentTime = 0; } catch (e) {}
     playBgm();
     sfx.click();
   }
@@ -1693,7 +1701,8 @@ button:focus-visible, input:focus-visible{outline:3px solid #ffe08a; outline-off
     gameScreen.hidden = true;
     startScreen.hidden = false;
     appEl.classList.add('start-mode');
-    try { bgm.pause(); bgm.currentTime = 0; bgm.volume = 0.5; } catch (e) {}
+    stopBgm();
+    try { bgm.volume = 0.5; } catch (e) {}
     updateSoundUI();
   }
 
@@ -1706,13 +1715,13 @@ button:focus-visible, input:focus-visible{outline:3px solid #ffe08a; outline-off
     if (state.paused) {
       pauseOverlay.hidden = false;
       pauseBtn.textContent = '▶ 계속하기';
-      try { bgm.pause(); } catch (e) {}
+      stopBgm(false);
       sfx.click();
     } else {
       pauseOverlay.hidden = true;
       pauseBtn.textContent = '❚❚ 일시정지';
       state.lastTime = performance.now();
-      if (state.soundOn) { try { bgm.play().catch(() => {}); } catch (e) {} }
+      playBgm();
       sfx.click();
       if (state.pendingNext) nextOrder();
     }
@@ -1723,7 +1732,7 @@ button:focus-visible, input:focus-visible{outline:3px solid #ffe08a; outline-off
     state.confirmOpen = true;
     state.paused = true;
     confirmOverlay.hidden = false;
-    try { bgm.pause(); } catch (e) {}
+    stopBgm(false);
     sfx.click();
   }
   function closeConfirm(resume) {
@@ -1732,7 +1741,7 @@ button:focus-visible, input:focus-visible{outline:3px solid #ffe08a; outline-off
     if (resume) {
       state.paused = false;
       state.lastTime = performance.now();
-      if (state.soundOn) { try { bgm.play().catch(() => {}); } catch (e) {} }
+      playBgm();
     }
   }
 
