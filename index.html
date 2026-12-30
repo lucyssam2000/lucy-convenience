@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>한밤중 편의점</title>
 <meta name="description" content="한밤중 달빛 아래 동화 속 편의점에서 두 팀이 먼저 주문서를 다 담아 돈을 버는 교실 대결 게임">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='22' fill='%23172344'/%3E%3Cpath d='M30 10a15 15 0 1 0 8 27 12 12 0 0 1-8-27Z' fill='%23ffd766' stroke='%23c98a22' stroke-width='2'/%3E%3C/svg%3E">
@@ -38,7 +38,7 @@ html, body, *{
 }
 img, a{-webkit-user-drag:none;}
 /* 휴대폰 포함 모든 화면: 페이지 자체는 절대 밀리지 않게 고정하고, 스크롤이 필요한 시작/모달 화면만 내부에서 안전하게 구른다 */
-html,body{margin:0;padding:0;width:100%;height:100%;position:fixed;inset:0;overflow:hidden;overscroll-behavior:none;overscroll-behavior-x:none;overscroll-behavior-y:none;touch-action:none;}
+html,body{margin:0;padding:0;width:100%;height:100%;height:100dvh;position:fixed;inset:0;overflow:hidden !important;overscroll-behavior:none !important;overscroll-behavior-x:none !important;overscroll-behavior-y:none !important;touch-action:none !important;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;}
 body{
   font-family:var(--pre);
   color:var(--ink);
@@ -1036,16 +1036,30 @@ button:focus-visible, input:focus-visible{outline:3px solid #ffe08a; outline-off
       window.addEventListener(type, h, { capture: true, passive: false });
       document.addEventListener(type, h, { capture: true, passive: false });
     });
-    // 두 손가락 핀치 확대 (Safari 계열)
+    // 두 손가락 핀치 확대 (Safari 계열) — document와 window 양쪽에 건다
     ['gesturestart', 'gesturechange', 'gestureend'].forEach(type => {
+      window.addEventListener(type, block, { capture: true, passive: false });
       document.addEventListener(type, block, { capture: true, passive: false });
     });
+    // 두 손가락 이상 터치 시작 차단(핀치줌) — 한 손가락 탭은 그대로 두어 양팀 동시 터치가 동작한다
+    document.addEventListener('touchstart', e => {
+      if (e.touches && e.touches.length > 1) e.preventDefault();
+    }, { capture: true, passive: false });
+    // 터치스크린 보조 클릭(뒤로/앞으로·가운데 버튼 새창) 차단
+    document.addEventListener('auxclick', block, { capture: true, passive: false });
     // 더블탭 확대·길게 누르기 보조 차단 (입력창 제외)
     document.addEventListener('dblclick', e => { if (!editable(e.target)) e.preventDefault(); }, { capture: true, passive: false });
-    // Ctrl+휠 확대
+    // 휠: Ctrl+휠 확대는 항상 차단, 일반 휠도 시작 화면·모달 안에서만 허용하고 게임 화면에서는 막는다
     window.addEventListener('wheel', e => {
-      if (e.ctrlKey) e.preventDefault();
-    }, { passive: false });
+      if (e.ctrlKey || e.metaKey) { e.preventDefault(); return; }
+      const t = e.target;
+      if (t && t.closest && t.closest('.start-screen, .overlay')) return;
+      e.preventDefault();
+    }, { capture: true, passive: false });
+    // 혹시라도 문서가 밀리면 제자리로 되돌림
+    window.addEventListener('scroll', () => {
+      if (window.scrollX || window.scrollY) window.scrollTo(0, 0);
+    }, { passive: true });
     // 휴대폰: 게임 화면(스크롤이 없는 곳)에서 손가락이 움직이면 기본 동작을 막아
     // 당겨서 새로고침·화면 밀림·바운스·핀치줌을 완전히 차단한다.
     // 시작 화면·모달 안에서만 세로 스크롤을 허용한다.
