@@ -743,26 +743,30 @@ button:focus-visible, input:focus-visible{outline:3px solid #ffe08a; outline-off
   /* 휴대폰: 페이지는 100dvh에 딱 고정. 시작 화면과 모달만 그 안에서 세로 스크롤(당겨서 새로고침·바운스·줌은 막음) */
   #app::before{position:fixed;}
   #app::after{position:fixed;}
-  .start-screen{align-items:flex-start; justify-content:center; padding: max(44px, env(safe-area-inset-top)) 12px max(20px, env(safe-area-inset-bottom)); overflow-y:auto; -webkit-overflow-scrolling:touch; touch-action:pan-y; overscroll-behavior:contain;}
-  .start-inner{margin:auto 0; gap:9px; width:100%; max-width:520px;}
-  .hero{padding: 12px 16px 8px; border-radius:22px;}
-  .hero h1{font-size: clamp(34px,10vw,42px); -webkit-text-stroke:3.5px #fff9e8;}
-  .hero-sub{font-size:12px;}
-  .team-setup{gap:8px; margin-top:20px;}
-  .team-card{width: calc(50% - 8px); padding:10px 6px; border-radius:18px;}
-  .team-card input{font-size:18px;}
-  .mini-badge{font-size:9px; padding:1px 6px; top:-8px; right:-4px;}
-  .vs-badge{width:32px; font-size:13px;}
-  .tip-banner{font-size:11.5px; padding:3px 10px;}
-  .item-parade{flex-wrap:wrap; max-width:340px; gap:5px;}
-  .parade-item{width:42px; height:42px; flex:0 0 42px;}
-  .steps{gap:5px;}
-  .steps li{font-size:11px; padding-right:10px;}
-  .options-row{gap:10px;}
-  .opt-label{font-size:11px;}
-  .opt-btn{font-size:13px; padding:5px 10px; border-radius:11px;}
-  .start-btn{font-size:26px; padding:7px 48px 9px;}
-  .start-top{position:fixed; top: max(10px, env(safe-area-inset-top)); right:12px;}
+  .start-screen{align-items:flex-start; justify-content:center; padding: max(38px, env(safe-area-inset-top)) 10px max(8px, env(safe-area-inset-bottom)); overflow-y:auto; -webkit-overflow-scrolling:touch; touch-action:pan-y; overscroll-behavior:contain;}
+  .start-inner{margin:auto 0; gap: clamp(4px, .9vh, 9px); width:100%; max-width:520px;}
+  .hero{padding: clamp(5px,1.1vh,10px) 14px clamp(4px,.9vh,8px); border-radius:18px; border-width:2.5px;}
+  .open-tag{top:-11px; font-size:10px; padding:1px 11px; border-width:1.5px;}
+  .hero h1{font-size: clamp(29px, 8.8vw, 40px); -webkit-text-stroke:3px #fff9e8;}
+  .hero-sub{font-size: clamp(10px, 1.9vh, 12px); margin-top:1px;}
+  .team-setup{gap:8px; margin-top: clamp(11px, 2.2vh, 17px);}
+  .team-card{width: calc(50% - 8px); padding: clamp(5px,1vh,9px) 6px; border-radius:14px; border-width:2.5px;}
+  .team-card input{font-size: clamp(15px, 2.9vh, 18px);}
+  .mini-badge{font-size:9px; padding:1px 6px; top:-8px; right:-4px; border-width:1.5px;}
+  .vs-badge{width:29px; font-size:12px; border-width:2px;}
+  .tip-banner{font-size: clamp(10px, 1.85vh, 11.5px); padding: 1px 10px; border-width:1.5px;}
+  .item-parade{flex-wrap:wrap; max-width:340px; gap:4px;}
+  .parade-item{width: clamp(34px, 4.9vh, 40px); height: clamp(34px, 4.9vh, 40px); flex:0 0 auto; border-width:2px;}
+  .steps{gap:4px;}
+  .steps li{font-size: clamp(9.5px, 1.75vh, 11px); padding: 1px 8px 1px 2px; gap:4px; border-width:1.5px;}
+  .steps li span{width: clamp(15px, 2.6vh, 19px);}
+  .options-row{gap: clamp(6px, 1.6vw, 14px);}
+  .option-group{gap:2px;}
+  .opt-label{font-size: clamp(9.5px, 1.7vh, 11px);}
+  .opt-btns{gap:4px;}
+  .opt-btn{font-size: clamp(10.5px, 1.9vh, 12px); padding: 2px 6px; border-radius:9px; border-width:1.5px; box-shadow:0 2px 0 #c79d64, 0 3px 6px rgba(0,0,0,.2);}
+  .start-btn{font-size: clamp(20px, 3.5vh, 25px); padding: clamp(3px, .7vh, 7px) clamp(26px, 9vw, 44px) clamp(4px, .9vh, 9px); border-width:3px; box-shadow:0 4px 0 #b3540d, 0 8px 18px rgba(0,0,0,.4), 0 0 24px rgba(255,164,60,.5);}
+  .start-top{position:fixed; top: max(8px, env(safe-area-inset-top)); right:10px;}
 
   /* ---- 게임 화면: 100dvh 안에 위/아래 두 팀이 모두 들어오는 한 화면 고정 레이아웃 ---- */
   .game-screen{
@@ -860,6 +864,47 @@ button:focus-visible, input:focus-visible{outline:3px solid #ffe08a; outline-off
   .s-name{font-size:9px;}
   .s-price{font-size:7.5px;}
 }
+
+/* ============================================================
+   👤 1인 모드 (기본은 2인 대결 그대로 · 1인 모드일 때만 켜짐)
+   ============================================================ */
+.solo-btn{
+  font-family:var(--jua); font-size:clamp(14px,1.9vh,22px); color:#7a4a24;
+  background:rgba(255,250,240,.94); border:2.5px solid #e0b680; border-radius:999px;
+  padding:clamp(3px,.6vh,8px) clamp(18px,2.6vw,34px); cursor:pointer; white-space:nowrap;
+  box-shadow:0 3px 0 #d3a671, 0 6px 14px rgba(120,80,40,.14); touch-action:none;
+  transition:transform .08s; display:inline-flex; align-items:center; justify-content:center; gap:5px;
+}
+.solo-btn:active{transform:translateY(2px); box-shadow:0 1px 0 #d3a671;}
+/* 1인: 상대 팀 패널을 숨기고 1팀 무대를 화면 가득 */
+body.solo-mode .teams-grid{grid-template-columns:1fr; grid-template-rows:minmax(0,1fr);}
+body.solo-mode #panel1{display:none;}
+body.solo-mode .score-hud{display:none;}
+body.solo-mode .win-badge{display:none;}
+body.solo-mode .result-score{display:none;}
+body.solo-mode .result-note{display:none;}
+body.solo-mode .result-teams{grid-template-columns:1fr; width:min(520px,100%); margin-left:auto; margin-right:auto;}
+body.solo-mode #resultTitle{font-size:clamp(22px,4.1vh,42px); line-height:1.12; word-break:keep-all;}
+.solo-record{
+  display:flex; align-items:center; justify-content:center; gap:clamp(4px,.8vw,10px); flex-wrap:wrap;
+  margin:clamp(4px,.9vh,10px) auto 0; width:fit-content; max-width:100%;
+  background:linear-gradient(180deg,#fff7dc,#ffe9a8); border:2.5px solid #f2b23e; border-radius:999px;
+  padding:clamp(3px,.6vh,8px) clamp(12px,1.8vw,24px);
+  font-family:var(--jua); font-size:clamp(13px,1.8vh,22px); color:#7a4a1e;
+  box-shadow:0 3px 0 rgba(200,150,50,.35);
+}
+.solo-record[hidden]{display:none;}
+.solo-record.new{animation:sbBump .5s cubic-bezier(.2,1.6,.4,1);}
+@keyframes sbBump{0%{transform:scale(.8);}60%{transform:scale(1.1);}100%{transform:scale(1);}}
+.solo-record .sr-new{color:#c9422f;}
+.solo-record .sr-best{white-space:nowrap;}
+.solo-record .sr-prev{color:#a0856c; font-size:.82em; white-space:nowrap;}
+@media (max-width: 860px){
+  .solo-btn{font-size:clamp(12px,2.2vh,14px); padding:clamp(2px,.4vh,4px) 16px; border-width:2px; box-shadow:0 2px 0 #d3a671, 0 3px 8px rgba(120,80,40,.14);}
+  body.solo-mode .teams-grid{grid-template-columns:1fr; grid-template-rows:minmax(0,1fr);}
+  body.solo-mode #resultTitle{font-size:clamp(19px,5.4vw,26px);}
+  .solo-record{font-size:12.5px; padding:3px 10px; gap:4px;}
+}
 </style>
 </head>
 <body>
@@ -922,6 +967,7 @@ button:focus-visible, input:focus-visible{outline:3px solid #ffe08a; outline-off
       </div>
 
       <button id="startBtn" class="start-btn" type="button">담기 시작!</button>
+      <button id="soloBtn" class="solo-btn" type="button" aria-label="1인 모드 플레이">👤 1인 모드 플레이</button>
     </div>
   </section>
 
@@ -994,6 +1040,7 @@ button:focus-visible, input:focus-visible{outline:3px solid #ffe08a; outline-off
         <circle cx="26" cy="42" r="2.6" fill="#fff3c4"/><circle cx="22" cy="94" r="2.2" fill="#fff3c4"/><circle cx="40" cy="116" r="1.8" fill="#ffe9a0"/>
       </svg>
       <h2 id="resultTitle">달빛팀 승리!</h2>
+      <div class="solo-record" id="soloRecord" hidden></div>
       <div class="result-score" id="resultScore" aria-live="polite">
         <div class="rs-line">
           <span class="rs-name moon" id="rsName0">달빛편의점</span>
@@ -1095,6 +1142,7 @@ button:focus-visible, input:focus-visible{outline:3px solid #ffe08a; outline-off
   };
   const DEFAULTS = { team0:'달빛편의점', team1:'별빛편의점' };
   const STORE_KEY = 'lucyConvenience.v1';
+  const STORE_SOLO_BEST = 'lucyConvenience.solo-best.v1';
 
   const $ = id => document.getElementById(id);
   const fmt = n => Number(n).toLocaleString('ko-KR');
@@ -1139,6 +1187,7 @@ button:focus-visible, input:focus-visible{outline:3px solid #ffe08a; outline-off
     nextTimeout: null,
     lastTime: 0,
     lastTickSec: -1,
+    solo: false,
   };
 
   function loadPrefs() {
@@ -1147,6 +1196,38 @@ button:focus-visible, input:focus-visible{outline:3px solid #ffe08a; outline-off
       if (!raw) return {};
       return JSON.parse(raw) || {};
     } catch (e) { return {}; }
+  }
+
+  /* 👤 1인 모드 (기본은 2인 대결) + localStorage 최고 기록 */
+  const soloBest = { score: 0, orders: 0 };
+  let soloNewRecord = false;
+  let soloPrevBest = 0;
+  function loadSoloBest() {
+    try {
+      const sb = JSON.parse(localStorage.getItem(STORE_SOLO_BEST) || 'null');
+      if (sb) {
+        soloBest.score = Math.max(0, Math.round(+sb.score) || 0);
+        soloBest.orders = Math.max(0, Math.floor(+sb.orders) || 0);
+      }
+    } catch (e) {}
+  }
+  function saveSoloBest() {
+    try { localStorage.setItem(STORE_SOLO_BEST, JSON.stringify({ score: soloBest.score, orders: soloBest.orders })); } catch (e) {}
+  }
+  /* 시작 화면이 작은 휴대폰에서도 한 화면에 다 들어오게 (기기 글자 크기 설정이 커도 자동 축소) */
+  function fitStartScreen() {
+    if (startScreen.hidden) return;
+    const inner = document.querySelector('.start-inner');
+    if (!inner) return;
+    inner.style.transform = '';
+    const cs = getComputedStyle(startScreen);
+    const avail = startScreen.clientHeight - (parseFloat(cs.paddingTop) || 0) - (parseFloat(cs.paddingBottom) || 0);
+    const h = Math.max(inner.offsetHeight, inner.scrollHeight);
+    if (avail > 40 && h > avail + 0.5) {
+      const k = Math.max(0.55, avail / h);
+      inner.style.transformOrigin = 'top center';
+      inner.style.transform = 'scale(' + k.toFixed(4) + ')';
+    }
   }
   function savePrefs() {
     try {
@@ -1334,6 +1415,7 @@ button:focus-visible, input:focus-visible{outline:3px solid #ffe08a; outline-off
     if (prefs.difficulty && DIFF[prefs.difficulty]) state.difficulty = prefs.difficulty;
     if ([30, 60, 120].includes(prefs.duration)) state.duration = prefs.duration;
     if (prefs.soundOn === false) state.soundOn = false;
+    loadSoloBest();
     applyOptionUI();
     updateSoundUI();
   }
@@ -1629,7 +1711,9 @@ button:focus-visible, input:focus-visible{outline:3px solid #ffe08a; outline-off
   }
 
   /* ---------------- Game flow ---------------- */
-  function startGame() {
+  function startGame(mode) {
+    state.solo = (mode === 'solo');
+    document.body.classList.toggle('solo-mode', state.solo);
     ac();
     state.teams = [makeTeam(0), makeTeam(1)];
     state.customer = 1;
@@ -1640,6 +1724,10 @@ button:focus-visible, input:focus-visible{outline:3px solid #ffe08a; outline-off
     state.confirmOpen = false;
     state.pendingNext = false;
     clearFx();
+    $('againBtn').textContent = state.solo ? '🔁 다시 연습' : '또 하기';
+    $('homeBtn').textContent = state.solo ? '👥 2인 대결로' : '처음으로';
+    $('soloRecord').hidden = true;
+    document.querySelector('.result-sub').textContent = state.solo ? '이번 연습에서 번 돈' : '지금까지 번 돈';
 
     resultOverlay.hidden = true;
     pauseOverlay.hidden = true;
@@ -1683,10 +1771,22 @@ button:focus-visible, input:focus-visible{outline:3px solid #ffe08a; outline-off
     state.timeLeftMs = 0;
     updateTimerUI();
     stopBgm(); // 한 판이 끝나면 BGM을 즉시 끊고 처음으로 되돌린다(종료 팡파르만 재생).
-    settleRound();
-    updateWinsUI(state.roundWinner);
+    if (state.solo) {
+      // 1인 모드: 승패·누적 승수 대신 내 기록 + 최고 기록 갱신
+      const t = state.teams[0];
+      soloPrevBest = soloBest.score;
+      soloNewRecord = t.score > soloBest.score;
+      if (soloNewRecord) {
+        soloBest.score = t.score;
+        soloBest.orders = Math.max(soloBest.orders, t.orders);
+        saveSoloBest();
+      }
+    } else {
+      settleRound();
+      updateWinsUI(state.roundWinner);
+    }
     sfx.fanfare();
-    showResult();
+    if (state.solo) showSoloResult(); else showResult();
   }
 
   function shortTeamName(name) {
@@ -1749,6 +1849,56 @@ button:focus-visible, input:focus-visible{outline:3px solid #ffe08a; outline-off
     setTimeout(() => { if (!resultOverlay.hidden) spawnConfetti(w * 0.5, h * 0.14, 46, 12); }, 520);
   }
 
+  function showSoloResult() {
+    const t = state.teams[0];
+    const best = soloBest.score;
+    $('resultTitle').textContent = `🎉 연습 완료! 내 기록: ${fmt(t.score)}원`;
+    const rec = $('soloRecord');
+    rec.hidden = false;
+    rec.classList.remove('new'); void rec.offsetWidth;
+    if (soloNewRecord) {
+      rec.classList.add('new');
+      rec.innerHTML = `<span class="sr-new">🏆 최고 기록!</span>` +
+        `<span class="sr-best">최고 ${fmt(best)}원</span>` +
+        (soloPrevBest > 0 ? `<span class="sr-prev">지난 최고 ${fmt(soloPrevBest)}원</span>` : '');
+    } else {
+      rec.innerHTML = `<span class="sr-best">최고 기록: ${fmt(best)}원</span>` +
+        (t.score === 0 ? `<span class="sr-prev">다음엔 더 많이 담아 봐요!</span>` : '');
+    }
+
+    const wrap = $('resultTeams');
+    wrap.innerHTML = `<div class="result-team moon solo-card">
+        <div class="rt-badge">👤 1인 연습</div>
+        <div class="rt-emblem">${EMBLEM[0]}</div>
+        <div class="rt-name"></div>
+        <div class="rt-money"><span class="rt-money-num">0</span>원</div>
+        <div class="rt-round">먼저 담은 주문서 <b>${t.orders}장</b></div>
+        <div class="rt-stats">찾은 물건 ${t.found}개</div>
+      </div>`;
+    wrap.querySelector('.rt-name').textContent = t.name;
+    resultOverlay.hidden = false;
+
+    // score count-up
+    const nums = wrap.querySelectorAll('.rt-money-num');
+    const target = t.score;
+    const t0 = performance.now(), dur = 900;
+    function step(now) {
+      const k = Math.min(1, (now - t0) / dur);
+      const e = 1 - Math.pow(1 - k, 3);
+      nums.forEach(el => { el.textContent = fmt(Math.round(target * e)); });
+      if (k < 1 && !resultOverlay.hidden) requestAnimationFrame(step);
+      else nums.forEach(el => { el.textContent = fmt(target); });
+    }
+    requestAnimationFrame(step);
+
+    // confetti volleys
+    const w = innerWidth, h = innerHeight;
+    spawnConfetti(w * 0.5, h * 0.28, 70, 13);
+    setTimeout(() => { if (!resultOverlay.hidden) spawnConfetti(w * 0.14, h * 0.32, 40, 11); }, 160);
+    setTimeout(() => { if (!resultOverlay.hidden) spawnConfetti(w * 0.86, h * 0.32, 40, 11); }, 300);
+    setTimeout(() => { if (!resultOverlay.hidden) spawnConfetti(w * 0.5, h * 0.14, 46, 12); }, 520);
+  }
+
   function playAgain() {
     if (resultOverlay.hidden) return;
     resultOverlay.hidden = true;
@@ -1785,6 +1935,8 @@ button:focus-visible, input:focus-visible{outline:3px solid #ffe08a; outline-off
     state.confirmOpen = false;
     state.locked = false;
     state.pendingNext = false;
+    state.solo = false;
+    document.body.classList.remove('solo-mode');
     clearInterval(state.timerId);
     clearTimeout(state.nextTimeout);
     clearFx();
@@ -1797,6 +1949,7 @@ button:focus-visible, input:focus-visible{outline:3px solid #ffe08a; outline-off
     stopBgm();
     try { bgm.volume = 0.5; } catch (e) {}
     updateSoundUI();
+    requestAnimationFrame(fitStartScreen);
   }
 
   function togglePause(force) {
@@ -1822,6 +1975,8 @@ button:focus-visible, input:focus-visible{outline:3px solid #ffe08a; outline-off
 
   function openConfirm() {
     if (!state.running || state.confirmOpen) return;
+    const msg = document.querySelector('#confirmOverlay p');
+    if (msg) msg.textContent = state.solo ? '지금 하던 연습을 그만둘까요?' : '지금까지 번 돈과 승수가 사라져요.';
     state.confirmOpen = true;
     state.paused = true;
     confirmOverlay.hidden = false;
@@ -1840,6 +1995,10 @@ button:focus-visible, input:focus-visible{outline:3px solid #ffe08a; outline-off
 
   /* ---------------- Wire events ---------------- */
   buildStartUI();
+  fitStartScreen();
+  window.addEventListener('resize', fitStartScreen);
+  window.addEventListener('orientationchange', () => setTimeout(fitStartScreen, 120));
+  try { if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitStartScreen); } catch (e) {}
 
   $('diffBtns').addEventListener('click', e => {
     const b = e.target.closest('.opt-btn'); if (!b) return;
@@ -1852,7 +2011,8 @@ button:focus-visible, input:focus-visible{outline:3px solid #ffe08a; outline-off
   document.querySelectorAll('.sound-toggle').forEach(btn => {
     btn.addEventListener('click', () => setSound(!state.soundOn));
   });
-  $('startBtn').addEventListener('click', startGame);
+  $('startBtn').addEventListener('click', () => startGame('duel'));
+  $('soloBtn').addEventListener('click', () => startGame('solo'));
   ['teamName0', 'teamName1'].forEach(id => {
     const inp = $(id);
     inp.addEventListener('change', () => {
@@ -1860,7 +2020,7 @@ button:focus-visible, input:focus-visible{outline:3px solid #ffe08a; outline-off
       if (!inp.value.trim()) inp.value = def;
       savePrefs();
     });
-    inp.addEventListener('keydown', e => { if (e.key === 'Enter') { inp.blur(); startGame(); } });
+    inp.addEventListener('keydown', e => { if (e.key === 'Enter') { inp.blur(); startGame('duel'); } });
   });
 
   // 두 팀이 한 터치스크린을 동시에 눌러도 동작하도록 패널 입력을 연결한다.
@@ -1903,7 +2063,7 @@ button:focus-visible, input:focus-visible{outline:3px solid #ffe08a; outline-off
   $('confirmHome').addEventListener('click', () => { closeConfirm(false); goHome(); });
   $('endBtn').addEventListener('click', endGame);
 
-  $('againBtn').addEventListener('click', playAgain);
+  $('againBtn').addEventListener('click', () => { if (state.solo) startGame('solo'); else playAgain(); });
   $('homeBtn').addEventListener('click', goHome);
   $('resultClose').addEventListener('click', goHome);
 
@@ -1913,6 +2073,21 @@ button:focus-visible, input:focus-visible{outline:3px solid #ffe08a; outline-off
       else if (!pauseOverlay.hidden) togglePause(false);
     }
   });
+
+  // 검증용 디버그 훅
+  window.__convenience = {
+    get state() {
+      return {
+        solo: state.solo, running: state.running, paused: state.paused,
+        difficulty: state.difficulty, duration: state.duration, timeLeftMs: state.timeLeftMs,
+        order: state.order ? { total: state.order.total, items: state.order.items.map(i => ({ id: i.id, promo: !!i.promo })) } : null,
+        teams: state.teams.map(t => ({ name: t.name, score: t.score, wins: t.wins, roundMoney: t.roundMoney, orders: t.orders, found: t.found, done: t.done })),
+        soloBest: { ...soloBest }, soloNewRecord, soloPrevBest,
+      };
+    },
+    end() { endGame(); },
+    setSoloBest(score, orders) { soloBest.score = Math.max(0, Math.round(+score) || 0); soloBest.orders = Math.max(0, Math.floor(+orders) || 0); saveSoloBest(); },
+  };
 })();
 </script>
 </body>
