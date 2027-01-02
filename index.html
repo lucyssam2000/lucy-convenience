@@ -215,11 +215,12 @@ button:focus-visible, input:focus-visible{outline:3px solid #ffe08a; outline-off
 .steps li:nth-child(2) span{background:#3fa38f;}
 .steps li:nth-child(3) span{background:#f09b2e;}
 
-.options-row{display:flex; gap: clamp(14px,3vw,46px); align-items:flex-end; justify-content:center; flex-wrap:wrap;}
-.option-group{display:flex; flex-direction:column; align-items:center; gap:4px;}
-.opt-label{font-family:var(--jua); font-size: clamp(11px,1.7vh,15px); color:#ffe1a0; text-shadow:0 1px 4px rgba(0,0,0,.6);}
-.opt-btns{display:flex; gap: clamp(4px,.55vw,7px);}
+.options-row{display:flex; flex-direction:column; gap: clamp(5px,.9vh,10px); align-items:center; justify-content:center; width:100%; max-width:min(560px,100%);}
+.option-group{display:flex; flex-direction:row; align-items:center; gap: clamp(6px,1.2vw,12px); width:100%;}
+.opt-label{font-family:var(--jua); font-size: clamp(11px,1.7vh,15px); color:#ffe1a0; text-shadow:0 1px 4px rgba(0,0,0,.6); flex:0 0 auto; min-width:clamp(38px,10vw,56px); text-align:center; white-space:nowrap;}
+.opt-btns{display:flex; gap: clamp(4px,.55vw,7px); flex:1 1 auto; min-width:0;}
 .opt-btn{
+  flex:1 1 0; min-width:0;
   font-family:var(--jua); font-size: clamp(13px,1.95vh,18px);
   padding: clamp(4px,.85vh,8px) clamp(11px,1.6vw,22px); border-radius:13px;
   border:2px solid #e2bd83; background: linear-gradient(180deg,#fffdf6,#ffeecd);
@@ -237,6 +238,10 @@ button:focus-visible, input:focus-visible{outline:3px solid #ffe08a; outline-off
 .opt-btn.active[data-time]{
   background: linear-gradient(180deg,#f4758b,#d44863); color:#fff; border-color:#ffe1e7;
   box-shadow:0 3px 0 #a53048, 0 0 16px rgba(232,85,109,.65);
+}
+.opt-btn.active[data-mode]{
+  background: linear-gradient(180deg,#a892f5,#7c62e0); color:#fff; border-color:#e6ddff;
+  box-shadow:0 3px 0 #5a45b3, 0 0 16px rgba(140,110,240,.6);
 }
 
 .start-btn{
@@ -760,11 +765,12 @@ button:focus-visible, input:focus-visible{outline:3px solid #ffe08a; outline-off
   .steps{gap:4px;}
   .steps li{font-size: clamp(9.5px, 1.75vh, 11px); padding: 1px 8px 1px 2px; gap:4px; border-width:1.5px;}
   .steps li span{width: clamp(15px, 2.6vh, 19px);}
-  .options-row{gap: clamp(6px, 1.6vw, 14px);}
-  .option-group{gap:2px;}
-  .opt-label{font-size: clamp(9.5px, 1.7vh, 11px);}
+  .options-row{gap: clamp(4px, .75vh, 7px);}
+  .option-group{gap:4px;}
+  .opt-label{font-size: clamp(10px, 1.7vh, 11px); min-width:36px;}
   .opt-btns{gap:4px;}
-  .opt-btn{font-size: clamp(10.5px, 1.9vh, 12px); padding: 2px 6px; border-radius:9px; border-width:1.5px; box-shadow:0 2px 0 #c79d64, 0 3px 6px rgba(0,0,0,.2);}
+  .opt-btn{font-size: clamp(10.5px, 1.9vh, 12px); padding: 2px 3px; border-radius:9px; border-width:1.5px; box-shadow:0 2px 0 #c79d64, 0 3px 6px rgba(0,0,0,.2);}
+  .opt-btn[data-mode]{font-size: clamp(10.5px, 2.9vw, 12px); letter-spacing:-.02em; white-space:nowrap;}
   .start-btn{font-size: clamp(20px, 3.5vh, 25px); padding: clamp(3px, .7vh, 7px) clamp(26px, 9vw, 44px) clamp(4px, .9vh, 9px); border-width:3px; box-shadow:0 4px 0 #b3540d, 0 8px 18px rgba(0,0,0,.4), 0 0 24px rgba(255,164,60,.5);}
   .start-top{position:fixed; top: max(8px, env(safe-area-inset-top)); right:10px;}
 
@@ -905,15 +911,49 @@ body.solo-mode #resultTitle{font-size:clamp(22px,4.1vh,42px); line-height:1.12; 
   body.solo-mode #resultTitle{font-size:clamp(19px,5.4vw,26px);}
   .solo-record{font-size:12.5px; padding:3px 10px; gap:4px;}
 }
+
+/* ============================================================
+   저작권 3종 — ① 연보라 워터마크 · ② 사용 약속 모달 · ③ 하단 안내
+   ============================================================ */
+#copyrightWatermark{position:fixed;inset:-20%;z-index:15;pointer-events:none;overflow:hidden;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:64px;transform:rotate(-24deg);-webkit-user-select:none;user-select:none}
+#copyrightWatermark span{font-family:'Pretendard','Noto Sans KR',sans-serif;font-weight:800;font-size:18px;letter-spacing:.09em;color:rgba(150,118,208,.055);white-space:nowrap;line-height:1}
+.promise-modal{position:fixed;inset:0;z-index:400;display:flex;align-items:center;justify-content:center;padding:18px;background:radial-gradient(circle at 50% 35%,rgba(190,170,255,.42),rgba(58,38,92,.74));-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;transition:opacity .25s ease}
+.promise-modal[hidden]{display:none}
+.promise-modal.show{opacity:1}
+.promise-card{width:min(100%,372px);padding:16px 16px 14px;border-radius:28px;text-align:center;background:linear-gradient(180deg,#fffdf9 0%,#f1eaff 100%);border:3.5px solid #b9a6ef;box-shadow:0 10px 0 rgba(110,84,190,.28),0 22px 46px rgba(40,26,80,.5);display:flex;flex-direction:column;align-items:center;gap:8px;transform:translateY(14px) scale(.94);transition:transform .32s cubic-bezier(.25,1.4,.45,1)}
+.promise-modal.show .promise-card{transform:translateY(0) scale(1)}
+.promise-heart{font-size:42px;line-height:1;filter:drop-shadow(0 2px 3px rgba(90,60,160,.3))}
+.promise-title{margin:0;font-weight:800;font-size:27px;line-height:1.1;color:#5b3fa8;letter-spacing:-.01em}
+.promise-pill{display:flex;align-items:center;justify-content:center;width:100%;font-weight:700;font-size:15px;line-height:1.32;padding:8px 8px;border-radius:18px;white-space:nowrap;letter-spacing:-.02em}
+.promise-pill.free{background:#e4f7ea;color:#1f7a4c;border:1.6px solid #a9dfc0}
+.promise-pill.ban{background:#ffe4e8;color:#b3264a;border:1.6px solid #f6b3bc}
+.promise-btn{width:100%;margin-top:2px;font-weight:800;font-size:19px;line-height:1.1;padding:13px 10px 12px;border-radius:999px;color:#fff;background:linear-gradient(180deg,#a892f5 0%,#7c62e0 100%);border:2px solid #5f48bf;box-shadow:0 4px 0 #4a35a0;white-space:nowrap;cursor:pointer;transition:transform .07s,box-shadow .07s}
+.promise-btn:active{transform:translateY(2px);box-shadow:0 0 0 rgba(0,0,0,0)}
+.promise-note{font-weight:700;font-size:12px;color:#6b5a8a;line-height:1.25;white-space:nowrap}
+.promise-copy{font-weight:600;font-size:10px;color:#9a8cb8;line-height:1.2;white-space:nowrap}
+.copy-line{position:fixed;left:50%;bottom:calc(clamp(3px,.6dvh,8px) + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:12;text-align:center;pointer-events:none;width:max-content;max-width:100vw;padding:2px 10px;border-radius:12px;background:rgba(255,250,238,.68);color:rgba(84,52,28,.9);text-shadow:0 1px 0 rgba(255,252,240,.9);font-family:'Pretendard','Noto Sans KR',sans-serif;font-weight:700;font-size:clamp(7.5px,min(2.02vw,1.22dvh),10px);letter-spacing:-.01em;line-height:1.3;display:flex;flex-direction:column;align-items:center;gap:1px}
+.copy-line span{white-space:nowrap}
 </style>
 </head>
 <body>
+<div id="copyrightWatermark" aria-hidden="true"></div>
+<div id="promiseModal" class="promise-modal" role="dialog" aria-modal="true" aria-labelledby="promiseTitle" hidden>
+  <div class="promise-card">
+    <div class="promise-heart" aria-hidden="true">💜</div>
+    <h2 class="promise-title" id="promiseTitle">사용 약속</h2>
+    <div class="promise-pill free">학교 · 유치원 · 가정에서는<br>마음껏 무료로 놀 수 있어요</div>
+    <div class="promise-pill ban">유료 강의 · 학원 사용과<br>재배포는 하지 않기로 약속해요</div>
+    <button id="promiseOk" class="promise-btn" type="button">약속하고 들어가기</button>
+    <div class="promise-note">유료 강의·기관 사용은 인스타 DM 문의</div>
+    <div class="promise-copy">© <span class="js-year">2027</span> 루시쌤 (@lucy_ssam_2000)</div>
+  </div>
+</div>
 <div id="app" class="start-mode">
 
   <!-- ================= START ================= -->
   <section id="startScreen" class="screen start-screen">
     <div class="start-top">
-      <button id="startSoundBtn" class="top-btn sound-toggle" type="button" aria-label="소리 켜기 끄기">
+      <button id="startSoundBtn" class="top-btn sound-toggle off" type="button" aria-label="소리 켜기 끄기" aria-pressed="false">
         <svg class="ico-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
         <svg class="ico-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16.5 9.5l5 5m0-5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
         <span class="snd-label">소리</span>
@@ -949,9 +989,16 @@ body.solo-mode #resultTitle{font-size:clamp(22px,4.1vh,42px); line-height:1.12; 
 
       <div class="options-row">
         <div class="option-group">
-          <div class="opt-label">어려움</div>
+          <div class="opt-label">모드</div>
+          <div class="opt-btns" id="modeSeg">
+            <button class="opt-btn active" type="button" data-mode="solo">👤 1인 플레이 모드</button>
+            <button class="opt-btn" type="button" data-mode="duel">👥 2인 플레이 모드</button>
+          </div>
+        </div>
+        <div class="option-group">
+          <div class="opt-label">난이도</div>
           <div class="opt-btns" id="diffBtns">
-            <button class="opt-btn" type="button" data-diff="easy">쉬워요</button>
+            <button class="opt-btn active" type="button" data-diff="easy">쉬워요</button>
             <button class="opt-btn" type="button" data-diff="normal">보통</button>
             <button class="opt-btn" type="button" data-diff="hard">어려워요</button>
           </div>
@@ -959,7 +1006,7 @@ body.solo-mode #resultTitle{font-size:clamp(22px,4.1vh,42px); line-height:1.12; 
         <div class="option-group">
           <div class="opt-label">시간</div>
           <div class="opt-btns" id="timeBtns">
-            <button class="opt-btn active" type="button" data-time="30">30초</button>
+            <button class="opt-btn active" type="button" data-time="20">20초</button>
             <button class="opt-btn" type="button" data-time="60">1분</button>
             <button class="opt-btn" type="button" data-time="120">2분</button>
           </div>
@@ -967,20 +1014,25 @@ body.solo-mode #resultTitle{font-size:clamp(22px,4.1vh,42px); line-height:1.12; 
       </div>
 
       <button id="startBtn" class="start-btn" type="button">담기 시작!</button>
-      <button id="soloBtn" class="solo-btn" type="button" aria-label="1인 모드 플레이">👤 1인 모드 플레이</button>
     </div>
   </section>
+
+  <!-- 저작권 3종 ③ 하단 안내 -->
+  <div class="copy-line">
+    <span>© <span class="js-year">2027</span> 루시쌤 (@lucy_ssam_2000) · 학교·유치원·가정에서 무료로 마음껏 놀아요</span>
+    <span>유료 강의·기관 사용은 인스타 DM 문의</span>
+  </div>
 
   <!-- ================= GAME ================= -->
   <section id="gameScreen" class="screen game-screen" hidden>
     <div class="game-top">
       <div class="top-left"><span class="top-logo">🌙 한밤중 편의점</span></div>
       <div class="timer-wrap">
-        <div id="timerPill" class="timer-pill"><span class="timer-ico">⏰</span><span id="timerNum">30</span></div>
+        <div id="timerPill" class="timer-pill"><span class="timer-ico">⏰</span><span id="timerNum">20</span></div>
       </div>
       <div class="top-actions">
         <button id="pauseBtn" class="top-btn pause" type="button">❚❚ 일시정지</button>
-        <button id="soundBtn" class="top-btn sound-toggle" type="button" aria-label="소리 켜기 끄기">
+        <button id="soundBtn" class="top-btn sound-toggle off" type="button" aria-label="소리 켜기 끄기" aria-pressed="false">
           <svg class="ico-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
           <svg class="ico-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16.5 9.5l5 5m0-5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
           <span class="snd-label">소리</span>
@@ -1169,9 +1221,9 @@ body.solo-mode #resultTitle{font-size:clamp(22px,4.1vh,42px); line-height:1.12; 
 
   /* ---------------- State ---------------- */
   const state = {
-    difficulty: 'normal',
-    duration: 30,
-    soundOn: true,
+    difficulty: 'easy',
+    duration: 20,
+    soundOn: false,   /* 🔇 소리 기본 OFF — 직접 소리 버튼을 눌러야 켜짐 */
     teams: [],
     order: null,
     customer: 1,
@@ -1182,7 +1234,7 @@ body.solo-mode #resultTitle{font-size:clamp(22px,4.1vh,42px); line-height:1.12; 
     confirmOpen: false,
     pendingNext: false,
     timeLeftMs: 0,
-    totalMs: 30000,
+    totalMs: 20000,
     timerId: null,
     nextTimeout: null,
     lastTime: 0,
@@ -1198,7 +1250,8 @@ body.solo-mode #resultTitle{font-size:clamp(22px,4.1vh,42px); line-height:1.12; 
     } catch (e) { return {}; }
   }
 
-  /* 👤 1인 모드 (기본은 2인 대결) + localStorage 최고 기록 */
+  /* 👤 1인 플레이 모드 (시작 화면 모드 선택) + localStorage 최고 기록 */
+  let modeSel = 'solo';   /* 시작 화면에서 고른 플레이 모드 — 기본은 왼쪽 첫 버튼(1인 플레이 모드) */
   const soloBest = { score: 0, orders: 0 };
   let soloNewRecord = false;
   let soloPrevBest = 0;
@@ -1292,6 +1345,7 @@ body.solo-mode #resultTitle{font-size:clamp(22px,4.1vh,42px); line-height:1.12; 
       const lbl = btn.querySelector('.snd-label');
       if (lbl) lbl.textContent = state.soundOn ? '소리' : '소리 끔';
       btn.classList.toggle('off', !state.soundOn);
+      btn.setAttribute('aria-pressed', state.soundOn ? 'true' : 'false');
     });
   }
   function setSound(on) {
@@ -1412,14 +1466,14 @@ body.solo-mode #resultTitle{font-size:clamp(22px,4.1vh,42px); line-height:1.12; 
     const prefs = loadPrefs();
     if (prefs.team0) $('teamName0').value = prefs.team0;
     if (prefs.team1) $('teamName1').value = prefs.team1;
-    if (prefs.difficulty && DIFF[prefs.difficulty]) state.difficulty = prefs.difficulty;
-    if ([30, 60, 120].includes(prefs.duration)) state.duration = prefs.duration;
-    if (prefs.soundOn === false) state.soundOn = false;
+    // 시작 화면 기본값(1인 플레이 모드 · 쉬워요 · 20초 · 소리 OFF)은 저장값으로 덮지 않는다
+    state.difficulty = 'easy'; state.duration = 20; state.soundOn = false;
     loadSoloBest();
     applyOptionUI();
     updateSoundUI();
   }
   function applyOptionUI() {
+    document.querySelectorAll('#modeSeg .opt-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === modeSel));
     document.querySelectorAll('#diffBtns .opt-btn').forEach(b => b.classList.toggle('active', b.dataset.diff === state.difficulty));
     document.querySelectorAll('#timeBtns .opt-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.time) === state.duration));
   }
@@ -2011,8 +2065,24 @@ body.solo-mode #resultTitle{font-size:clamp(22px,4.1vh,42px); line-height:1.12; 
   document.querySelectorAll('.sound-toggle').forEach(btn => {
     btn.addEventListener('click', () => setSound(!state.soundOn));
   });
-  $('startBtn').addEventListener('click', () => startGame('duel'));
-  $('soloBtn').addEventListener('click', () => startGame('solo'));
+  /* 🔇 앱을 나가거나 숨기거나 닫을 때: BGM·효과음 전부 즉시 정지 */
+  function hardSilence() {
+    stopBgm(false);
+    try { if ('speechSynthesis' in window) speechSynthesis.cancel(); } catch (e) {}
+    try { if (actx && actx.state === 'running') actx.suspend(); } catch (e) {}
+  }
+  window.addEventListener('pagehide', hardSilence);
+  window.addEventListener('beforeunload', hardSilence);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) return;
+    if (state.running && !state.paused && !state.confirmOpen) togglePause(true);
+    hardSilence();
+  });
+  $('modeSeg').addEventListener('click', e => {
+    const b = e.target.closest('.opt-btn'); if (!b) return;
+    modeSel = b.dataset.mode === 'solo' ? 'solo' : 'duel'; applyOptionUI(); sfx.click();
+  });
+  $('startBtn').addEventListener('click', () => startGame(modeSel));
   ['teamName0', 'teamName1'].forEach(id => {
     const inp = $(id);
     inp.addEventListener('change', () => {
@@ -2083,11 +2153,46 @@ body.solo-mode #resultTitle{font-size:clamp(22px,4.1vh,42px); line-height:1.12; 
         order: state.order ? { total: state.order.total, items: state.order.items.map(i => ({ id: i.id, promo: !!i.promo })) } : null,
         teams: state.teams.map(t => ({ name: t.name, score: t.score, wins: t.wins, roundMoney: t.roundMoney, orders: t.orders, found: t.found, done: t.done })),
         soloBest: { ...soloBest }, soloNewRecord, soloPrevBest,
+        soundOn: state.soundOn, bgmPaused: bgm.paused, actxState: actx ? actx.state : null,
       };
     },
     end() { endGame(); },
     setSoloBest(score, orders) { soloBest.score = Math.max(0, Math.round(+score) || 0); soloBest.orders = Math.max(0, Math.floor(+orders) || 0); saveSoloBest(); },
   };
+})();
+</script>
+<script>
+/* 저작권 3종 — ① 연보라 워터마크 · ② 첫 방문 1회 「사용 약속」 확인 모달 · ③ 하단 안내 */
+(() => {
+  'use strict';
+  const YEAR = 2027, KEY = 'convenience-promise-v1', MARK = '@lucy_ssam_2000';
+  const wm = document.getElementById('copyrightWatermark');
+  if (wm && !wm.childElementCount) {
+    const row = Array(4).fill(MARK).join('      ');
+    let html = '';
+    for (let i = 0; i < 9; i++) html += '<span>' + row + '</span>';
+    wm.innerHTML = html;
+  }
+  document.querySelectorAll('.js-year').forEach(el => { el.textContent = String(YEAR); });
+  const el = document.getElementById('promiseModal');
+  if (!el) return;
+  let stored = null;
+  try { stored = localStorage.getItem(KEY); } catch (e) {}
+  if (stored === '1') { el.hidden = true; return; }
+  el.hidden = false;
+  requestAnimationFrame(() => el.classList.add('show'));
+  const btn = document.getElementById('promiseOk');
+  let closed = false;
+  const close = () => {
+    if (el.hidden || closed) return;
+    closed = true;
+    try { localStorage.setItem(KEY, '1'); } catch (e) {}
+    el.classList.remove('show');
+    setTimeout(() => { el.hidden = true; }, 280);
+  };
+  btn.addEventListener('click', close);
+  btn.addEventListener('pointerdown', e => { e.preventDefault(); close(); });
+  el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') close(); });
 })();
 </script>
 </body>
